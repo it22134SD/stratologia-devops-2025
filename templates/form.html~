@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Στρατολογία - Εγγραφή</title>
+</head>
+<body>
+    <h2>Φόρμα Εγγραφής</h2>
+    <form action="/register" method="post">
+        <label>Ονοματεπώνυμο:</label><br>
+        <input type="text" name="full_name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Επιλογή:</label><br>
+        <select name="option">
+            <option value="Θέλω να υπηρετήσω">Θέλω να υπηρετήσω</option>
+            <option value="Δεν θέλω να υπηρετήσω">Δεν θέλω να υπηρετήσω</option>
+        </select><br><br>
+
+        <label>Κλάδος:</label><br>
+        <input type="text" name="branch"><br><br>
+
+        <input type="submit" value="Υποβολή">
+    </form>
+</body>
+<script>
+document.querySelector("form").addEventListener("submit", function(e) {
+  e.preventDefault(); // Σταματά την κλασική υποβολή
+
+  const data = {
+    full_name: document.querySelector("[name='full_name']").value,
+    email: document.querySelector("[name='email']").value,
+    option: document.querySelector("[name='option']").value,
+    branch: document.querySelector("[name='branch']").value,
+  };
+
+  fetch("/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    alert("✅ " + res.message); // Feedback στο χρήστη
+  })
+  .catch(err => {
+    alert("❌ Σφάλμα κατά την υποβολή.");
+    console.error(err);
+  });
+});
+</script>
+
+</html>
